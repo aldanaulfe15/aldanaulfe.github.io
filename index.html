@@ -3,81 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Proyecto - Pre-Entrega</title>
+  <meta name="description" content="Mercado Integral - Tienda online de almacén, productos frescos y cuidado diario con envío rápido y carrito dinámico.">
+  <meta name="keywords" content="Mercado Integral, e-commerce, almacén, compras online, productos frescos">
+  <meta name="author" content="Luis Leonardo Almada">
+  <title>Mercado Integral | Tienda Online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header>
-    <div class="logo">
-      <img src="logo.png" alt="Logo de Mi Sitio Web" class="img-logo">
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo de Mercado Integral" class="img-logo">
+      <span class="brand-name">Mercado Integral</span>
     </div>
-    <nav>
+    <nav aria-label="Navegación principal">
       <ul>
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#productos">Productos</a></li>
         <li><a href="#reseñas">Reseñas</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li>
+          <button id="btn-abrir-carrito" class="btn-carrito-nav" aria-label="Abrir carrito de compras">
+            🛒 Carrito (<span id="contador-carrito">0</span>)
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
 
   <main>
     <section id="inicio" class="hero">
-      <h2>Bienvenido a Nuestro Sitio</h2>
-      <p>Esta página está diseñada para mostrar productos destacados y ofrecer la mejor experiencia de servicio a nuestros clientes.</p>
+      <h1>Bienvenido a Mercado Integral</h1>
+      <p>Productos seleccionados para tu hogar con compra rápida, precios claros y entrega en el día.</p>
       
-      <!-- Contenido Multimedia (Imagen) -->
       <div class="multimedia-container">
-        <img src="https://picsum.photos/800/400" alt="Imagen destacada de presentación del sitio" class="imagen-destacada">
+        <img src="https://picsum.photos/850/400" alt="Exhibición de productos frescos y de almacén de Mercado Integral" class="imagen-destacada">
       </div>
     </section>
 
     <section id="productos">
       <h2>Nuestros Productos</h2>
-      <div class="productos-container">
-        <article class="card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvmRYlUSdAMI2TYO4vxaVtM6hESIHi3CDt2mbJgtQIPg&s=10" alt="Producto 1">
-          <h3>Producto 1: Cosmética y Cuidado Personal </h3>
-          <p>Kit de Cuidado Personal.Productos esenciales para la rutina diaria de skincare y cuidado corporal.</p>
-        </article>
-        <article class="card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfORw4s09TYSTuVkkbcVlYh8SSf-95K64AMPfKqn8z4A&s=10" alt="Producto 2">
-          <h3>Producto 2: Frutas y Verduras / Orgánicos </h3>
-          <p>Cesta de Frescos.Selección de frutas y verduras frescas de la mejor calidad para tu hogar. </p>
-        </article>
-        <article class="card">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsI18WBEWWkf1oYLf_oODpeWYjA15y0GDSyCKDUAx9wA&s=10" alt="Producto 3">
-          <h3>Producto 3: Panadería Artesanal. </h3>
-          <p>Pan Artesanal. Panes recién horneados, elaborados diariamente con ingredientes naturales.</p>
-        </article>
-      </div>
+      <p class="section-subtitle">Catálogo actualizado en tiempo real</p>
+      <p id="estado-carga" class="estado-mensaje" role="status">Cargando productos...</p>
+      <div id="productos-container" class="productos-container"></div>
     </section>
 
     <section id="reseñas">
       <h2>Reseñas de Clientes</h2>
+      <p class="section-subtitle">Lo que opinan quienes ya compraron en nuestra tienda</p>
       <div class="reseñas-container">
-        <div class="reseña-card">
-          <p>"Excelente servicio y atención al cliente."</p>
-          <h4>- Ana G.</h4>
-        </div>
-        <div class="reseña-card">
+        <article class="reseña-card">
+          <p>"Excelente servicio y atención al cliente. Todo llegó impecable."</p>
+          <h3>- Ana G.</h3>
+        </article>
+        <article class="reseña-card">
           <p>"Los productos llegaron rápido y en perfectas condiciones."</p>
-          <h4>- Carlos M.</h4>
-        </div>
-        <div class="reseña-card">
+          <h3>- Carlos M.</h3>
+        </article>
+        <article class="reseña-card">
           <p>"Muy buena experiencia de compra, súper recomendable."</p>
-          <h4>- Lucía P.</h4>
-        </div>
+          <h3>- Lucía P.</h3>
+        </article>
       </div>
     </section>
 
     <section id="contacto">
       <h2>Formulario de Contacto</h2>
-      <form action="#" method="POST" class="form-contacto">
+      <p class="section-subtitle">¿Tenés alguna consulta? Escribinos y te respondemos a la brevedad</p>
+      <!-- Reemplazá TU_ID_FORMSPREE por el código de tu formulario en formspree.io -->
+      <form id="form-contacto" action="https://formspree.io/f/TU_ID_FORMSPREE" method="POST" class="form-contacto" novalidate>
         <div class="form-group">
           <label for="nombre">Nombre:</label>
           <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
@@ -88,16 +85,39 @@
         </div>
         <div class="form-group">
           <label for="mensaje">Mensaje:</label>
-          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribí tu mensaje aquí..." required></textarea>
         </div>
-        <button type="submit">Enviar Mensaje</button>
+        <p id="form-feedback" class="form-feedback" role="alert"></p>
+        <button type="submit" class="btn-primario">Enviar Mensaje</button>
       </form>
     </section>
   </main>
 
+  <!-- Modal lateral del Carrito de Compras -->
+  <aside id="modal-carrito" class="modal-carrito oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito">
+    <div class="carrito-contenido">
+      <div class="carrito-header">
+        <h2 id="titulo-carrito">Tu Carrito</h2>
+        <button id="btn-cerrar-carrito" class="btn-cerrar" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      <div id="lista-carrito" class="lista-carrito"></div>
+      <div class="carrito-footer">
+        <p class="carrito-total">Total: $<span id="total-carrito">0.00</span></p>
+        <div class="carrito-acciones">
+          <button id="btn-vaciar-carrito" class="btn-secundario">Vaciar</button>
+          <button id="btn-finalizar-compra" class="btn-primario">Finalizar Compra</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
+
   <footer>
-    <p>&copy; 2026 Mi Proyecto Web. Todos los derechos reservados.</p>
+    <p>&copy; 2026 Mercado Integral. Todos los derechos reservados.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
